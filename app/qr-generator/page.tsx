@@ -93,6 +93,8 @@ async function saveQRHistory() {
     setFgColor("#000000");
     setBgColor("#ffffff");
     setQrSize(220);
+    setCustomLogo("");
+setLogoType("none");
 
   }
 
@@ -306,20 +308,17 @@ async function saveQRHistory() {
 
 return (
 
-<section className="mx-auto mt-12 max-w-5xl px-6">
+<section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:mt-12">
 
-
-<div className="grid gap-8 lg:grid-cols-2">
+<div className="grid gap-8 lg:grid-cols-2 lg:items-start">
 
 
 
 {/* CONTROLS */}
 
+<div className="rounded-2xl border bg-white p-5 shadow-sm sm:p-6">
 
-<div className="rounded-2xl border bg-white p-6 shadow-sm">
-
-
-<h2 className="text-2xl font-bold">
+<h2 className="text-xl font-bold sm:text-2xl">
 Generate QR Code
 </h2>
 
@@ -531,8 +530,7 @@ className="mt-2 h-12 w-full"
 Center Icon
 </label>
 
-
-<div className="grid grid-cols-5 gap-3">
+<div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
 
 
 <button
@@ -545,7 +543,7 @@ None
 
 <button
 onClick={()=>setLogoType("url")}
-className="rounded-lg border p-3"
+className="flex h-12 items-center justify-center rounded-lg border transition hover:bg-gray-100"
 >
 <Link size={22}/>
 </button>
@@ -578,30 +576,36 @@ className="rounded-lg border p-3"
 </div>
 
 
-<input
-type="file"
-accept="image/*"
-className="mt-4"
-onChange={(e)=>{
+<label className="mt-4 flex w-full cursor-pointer items-center justify-center rounded-lg border border-dashed p-4 text-sm font-medium transition hover:bg-gray-50">
 
-const file=e.target.files?.[0];
+  Upload Logo
 
-if(file){
+  <input
+    type="file"
+    accept="image/*"
+    hidden
+    onChange={(e) => {
 
-const reader=new FileReader();
+      const file = e.target.files?.[0];
 
-reader.onload=()=>{
-setCustomLogo(
-reader.result as string
-);
-};
+      if (!file) return;
 
-reader.readAsDataURL(file);
+      const reader = new FileReader();
 
-}
+      reader.onload = () => {
 
-}}
-/>
+        setCustomLogo(reader.result as string);
+
+        setLogoType("none");
+
+      };
+
+      reader.readAsDataURL(file);
+
+    }}
+  />
+
+</label>
 
 </div>
 
@@ -631,8 +635,7 @@ setQrSize(
 Number(e.target.value)
 )
 }
-
-className="w-full"
+className="mt-2 w-full"
 
 />
 
@@ -669,8 +672,7 @@ Clear
 {/* PREVIEW */}
 
 
-
-<div className="flex flex-col items-center justify-center rounded-2xl border bg-white p-6 shadow-sm">
+<div className="flex min-h-[450px] flex-col items-center justify-center rounded-2xl border bg-white p-5 shadow-sm sm:p-6">
 
 
 {
@@ -681,12 +683,11 @@ qrValue ?
 
 <div
 ref={qrRef}
-className="relative rounded-xl bg-white p-4"
+className="relative overflow-hidden rounded-xl bg-white p-3 sm:p-4"
 >
-
 <QRCode
   value={qrValue}
-  size={qrSize}
+  size={Math.min(qrSize, 320)}
   bgColor={bgColor}
   fgColor={fgColor}
   level="H"
@@ -704,9 +705,10 @@ top-1/2
 flex
 items-center
 justify-center
-rounded-lg
+rounded-xl
 bg-white
 p-2
+shadow-sm
 "
 >
 
@@ -714,7 +716,8 @@ p-2
 customLogo ?
 <img
 src={customLogo}
-className="h-8 w-8 object-contain"
+alt="QR Logo"
+className="h-10 w-10 rounded-md object-contain sm:h-12 sm:w-12"
 />
 :
 
@@ -752,8 +755,7 @@ logoType==="text"?
 <button
 
 onClick={downloadPNG}
-
-className="mt-6 rounded-lg bg-green-600 px-8 py-3 text-white"
+className="mt-6 w-full rounded-lg bg-green-600 px-8 py-3 text-white transition hover:bg-green-700 sm:w-auto"
 
 >
 

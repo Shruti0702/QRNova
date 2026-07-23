@@ -107,13 +107,12 @@ export default function DashboardPage() {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-10">
-
-      <div className="flex items-center justify-between">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
 
   <div>
 
-    <h1 className="text-4xl font-bold">
+    <h1 className="text-3xl font-bold sm:text-4xl">
       Welcome {name || "User"} 👋
     </h1>
 
@@ -122,12 +121,11 @@ export default function DashboardPage() {
     </p>
 
   </div>
-
-  <div className="flex gap-3">
+<div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 
     <button
       onClick={() => router.push("/qr-generator")}
-      className="flex items-center gap-2 rounded-lg bg-black px-5 py-3 text-white hover:opacity-90"
+      className="flex w-full items-center justify-center gap-2 rounded-lg bg-black px-5 py-3 text-white transition hover:opacity-90 sm:w-auto"
     >
       <Plus size={18} />
       Create QR
@@ -135,7 +133,7 @@ export default function DashboardPage() {
 
     <button
       onClick={handleLogout}
-      className="flex items-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-white hover:bg-red-700"
+      className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-white transition hover:bg-red-700 sm:w-auto"
     >
       <LogOut size={18} />
       Logout
@@ -146,10 +144,9 @@ export default function DashboardPage() {
 </div>
 
       {/* Stats */}
+    <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
 
-      <div className="mt-10 grid gap-6 md:grid-cols-4">
-
-        <div className="rounded-xl border p-6">
+        <div className="rounded-xl border p-5 text-center">
           <p className="text-gray-500">
             Total QR
           </p>
@@ -201,13 +198,13 @@ export default function DashboardPage() {
 
       <div className="mt-10">
 
-        <h2 className="mb-6 text-2xl font-bold">
+        <h2 className="mb-6 text-xl font-bold sm:text-2xl">
           Recent QR History
         </h2>
 
         {history.length === 0 ? (
 
-          <div className="rounded-xl border p-10 text-center">
+          <div className="rounded-xl border p-8 text-center sm:p-10">
 
             <p className="text-gray-500">
               No QR codes generated yet.
@@ -223,7 +220,7 @@ export default function DashboardPage() {
 
               <div
                 key={item.id}
-                className="flex items-center justify-between rounded-xl border p-5"
+                className="flex flex-col gap-4 rounded-xl border p-5 sm:flex-row sm:items-center sm:justify-between"
               >
 
                 <div>
@@ -247,8 +244,7 @@ export default function DashboardPage() {
                     </span>
 
                   </div>
-
-                  <p className="mt-2 break-all text-gray-600">
+                <p className="mt-2 break-all text-sm text-gray-600 sm:text-base">
                     {item.content}
                   </p>
 
@@ -268,7 +264,7 @@ export default function DashboardPage() {
                   onClick={() =>
                     deleteQR(item.id)
                   }
-                  className="rounded-lg border p-3 transition hover:bg-red-50"
+                className="self-end rounded-lg border p-3 transition hover:bg-red-50 sm:self-auto"
                 >
                   <Trash2
                     size={18}
