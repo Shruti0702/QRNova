@@ -1,11 +1,28 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supbase";
+import { NextRequest } from "next/server";
 
+import { ratelimit } from "@/lib/ratelimit";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest){
 
   try {
+    const ip =
+  req.headers.get("x-forwarded-for")?.split(",")[0] ??
+  "anonymous";
 
+const { success } = await ratelimit.limit(ip);
+
+if (!success) {
+  return NextResponse.json(
+    {
+      error: "Too many requests. Please try again later.",
+    },
+    {
+      status: 429,
+    }
+  );
+}
     const formData = await req.formData();
 
     const file = formData.get("file") as File;
@@ -57,15 +74,24 @@ export async function POST(req: Request) {
     }
 
 
-
     const bytes = await file.arrayBuffer();
+const buffer = Buffer.from(bytes);
 
-    const buffer = Buffer.from(bytes);
+// Verify PDF signature
+const pdfHeader = buffer.subarray(0, 4).toString();
 
-
-
+if (pdfHeader !== "%PDF") {
+  return NextResponse.json(
+    {
+      error: "Invalid PDF file",
+    },
+    {
+      status: 400,
+    }
+  );
+}
     const fileName =
-      `${crypto.randomUUID()}.pdf`;
+`${Date.now()}-${crypto.randomUUID()}.pdf`;
 
 
 
@@ -117,9 +143,8 @@ export async function POST(req: Request) {
     });
 
 
-
   } catch(error){
-
+console.error(error);
     return NextResponse.json(
       {
         error:"Upload failed"

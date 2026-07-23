@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import dns from "node:dns/promises";
 import net from "node:net";
-
+import { ratelimit } from "@/lib/ratelimit";
 
 function isPrivateIPv4(ip: string) {
   const parts = ip.split(".").map(Number);
@@ -65,7 +65,23 @@ export async function POST(
 ){
 
   try {
+    const ip =
+  req.headers.get("x-forwarded-for")?.split(",")[0] ??
+  "anonymous";
 
+const { success } = await ratelimit.limit(ip);
+
+if (!success) {
+  return NextResponse.json(
+    {
+      valid: false,
+      reason: "Too many requests. Please try again later.",
+    },
+    {
+      status: 429,
+    }
+  );
+}
     const {url} = await req.json();
 
 

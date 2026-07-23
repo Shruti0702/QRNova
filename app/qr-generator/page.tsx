@@ -585,23 +585,39 @@ className="rounded-lg border p-3"
     accept="image/*"
     hidden
     onChange={(e) => {
+        const file = e.target.files?.[0];
 
-      const file = e.target.files?.[0];
+if (!file) return;
 
-      if (!file) return;
+const allowedTypes = [
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+];
 
-      const reader = new FileReader();
+if (!allowedTypes.includes(file.type)) {
+  setError(
+    "Only PNG, JPG, JPEG and WEBP images are allowed."
+  );
+  return;
+}
 
-      reader.onload = () => {
+if (file.size > 2 * 1024 * 1024) {
+  setError("Logo size must be less than 2 MB.");
+  return;
+}
 
-        setCustomLogo(reader.result as string);
+setError("");
 
-        setLogoType("none");
+const reader = new FileReader();
 
-      };
+reader.onload = () => {
+  setCustomLogo(reader.result as string);
+  setLogoType("none");
+};
 
-      reader.readAsDataURL(file);
-
+reader.readAsDataURL(file);
     }}
   />
 

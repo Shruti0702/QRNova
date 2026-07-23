@@ -14,33 +14,94 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
 });
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://qrnova.in"),
+
   title: {
-    default: "QRNova | Free QR Code Generator",
+    default: "QRNova - Free QR Code Generator",
     template: "%s | QRNova",
   },
+
   description:
-    "Generate beautiful QR Codes online for free. Create QR codes for websites, text and PDF files with QRNova.",
+    "Generate free QR Codes online for URLs, text and PDF files. Customize colors, upload logos, and download high-quality QR codes instantly with QRNova.",
+
   keywords: [
     "QR Code Generator",
-    "Free QR Code",
+    "Free QR Code Generator",
     "QRNova",
-    "QR Generator",
-    "Online QR Code",
+    "QR Code Maker",
+    "Website QR Code",
+    "Text QR Code",
+    "PDF QR Code",
+    "Custom QR Code",
+    "Online QR Generator",
+    "QR Code with Logo",
   ],
-  openGraph: {
-    title: "QRNova",
-    description: "Create beautiful QR Codes online for free.",
-    type: "website",
+
+  authors: [
+    {
+      name: "QRNova",
+    },
+  ],
+
+  creator: "QRNova",
+
+  publisher: "QRNova",
+
+  alternates: {
+    canonical: "https://qrnova.in",
   },
+
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    title: "QRNova - Free QR Code Generator",
+    description:
+      "Generate free QR Codes online with logo support, color customization and instant download.",
+
+    url: "https://qrnova.in",
+
+    siteName: "QRNova",
+
+    locale: "en_US",
+
+    type: "website",
+
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "QRNova",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "QRNova - Free QR Code Generator",
+    description:
+      "Create beautiful QR Codes for websites, text and PDF files.",
+
+    images: ["/og-image.png"],
+  },
+
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{
